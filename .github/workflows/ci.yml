@@ -14,16 +14,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Install clang-format
+      - name: Install dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y clang-format build-essential
+          sudo apt-get install -y clang-format cmake build-essential libssl-dev
 
       - name: Check code formatting
         run: |
-          find . -name "*.c" -o -name "*.h" | xargs clang-format --dry-run --Werror
+          find src include -name "*.c" -o -name "*.h" | xargs clang-format --dry-run --Werror
+
+      - name: Configure project
+        run: |
+          cmake -S . -B build
 
       - name: Build project
         run: |
-          make clean
-          make
+          cmake --build build
